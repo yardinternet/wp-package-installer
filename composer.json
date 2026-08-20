@@ -12,7 +12,10 @@
     "autoload": {
         "psr-4": {
             "Yard\\WordPressPackageInstaller\\": "src/"
-        }
+        },
+        "files": [
+            "src/functions.php"
+        ]
     },
     "require-dev": {
         "composer/composer": "^2.10"
