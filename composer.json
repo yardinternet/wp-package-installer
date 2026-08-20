@@ -11,7 +11,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Yard\\WordpressPackageInstaller\\": "src/"
+            "Yard\\WordPressPackageInstaller\\": "src/"
         }
     },
     "require-dev": {
