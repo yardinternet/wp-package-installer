@@ -14,6 +14,12 @@ class WordPressPackageInstaller extends LibraryInstaller
 
     public function getInstallPath(PackageInterface $package)
     {
+        $extra = $this->composer->getPackage()->getExtra();
+
+        if (isset($extra['wordpress-packages-install-dir'])) {
+            return $extra['wordpress-packages-install-dir'] . '/' . $package->getPrettyName();
+        }
+
         return 'wp-content/packages/' . $package->getPrettyName();
     }
 
