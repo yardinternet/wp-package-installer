@@ -1,0 +1,20 @@
+{
+    "name": "yard/wordpress-package-installer",
+    "description": "Composer installer for WordPress packages",
+    "type": "composer-plugin",
+    "require": {
+        "composer-plugin-api": "^2.9",
+        "php": ">=7.4"
+    },
+    "extra": {
+        "class": "Yard\\WordPressPackageInstaller\\WordPressPackagePlugin"
+    },
+    "autoload": {
+        "psr-4": {
+            "Yard\\WordpressPackageInstaller\\": "src/"
+        }
+    },
+    "require-dev": {
+        "composer/composer": "^2.10"
+    }
+}
