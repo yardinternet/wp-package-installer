@@ -6,8 +6,7 @@ use Composer\Installer\LibraryInstaller;
 
 class WordPressPackageInstaller extends LibraryInstaller
 {
-
-    public function supports(string $packageType): bool
+    public function supports(string $packageType)
     {
         return 'wordpress-package' === $packageType;
     }

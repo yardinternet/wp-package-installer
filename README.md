@@ -23,8 +23,8 @@ Give a package the `wordpress-package` type in its `composer.json`:
 
 When required by a project, it will be installed into:
 
-```
-wp-content/packages/<package-name>
+```text
+wp-content/packages/<vendor>/<package-name>
 ```
 
 ### Custom install directory
@@ -42,18 +42,22 @@ in the root project's `composer.json`:
 
 ## Runtime helpers
 
-This package also ships a small set of global functions for use inside
+This package also ships a small set of helper functions for use inside
 installed packages, analogous to WordPress core's `plugin_dir_path()` and
-`plugin_dir_url()`:
+`plugin_dir_url()`. They live under the `Yard\WordPressPackageInstaller`
+namespace:
 
-- `package_dir_path( string $file ): string` — absolute filesystem path to the
-  directory containing `$file`.
-- `package_dir_url( string $file ): string` — URL to the directory containing
-  `$file`.
-- `package_basename( string $file ): string` — path of `$file` relative to the
-  packages directory.
+- `Yard\WordPressPackageInstaller\package_dir_path( string $file ): string` —
+  absolute filesystem path to the directory containing `$file`.
+- `Yard\WordPressPackageInstaller\package_dir_url( string $file ): string` —
+  URL to the directory containing `$file`.
+- `Yard\WordPressPackageInstaller\package_basename( string $file ): string` —
+  path of `$file` relative to the packages directory.
 
 ```php
+use function Yard\WordPressPackageInstaller\package_dir_path;
+use function Yard\WordPressPackageInstaller\package_dir_url;
+
 $path = package_dir_path( __FILE__ );
 $url  = package_dir_url( __FILE__ );
 ```
