@@ -42,36 +42,29 @@ in the root project's `composer.json`:
 
 ## Runtime helpers
 
-This package also ships a small set of helper functions for use inside
-installed packages, analogous to WordPress core's `plugin_dir_path()` and
-`plugin_dir_url()`. They live under the `Yard\WordPressPackageInstaller`
-namespace:
+This package also ships a small set of helper functions for resolving the
+filesystem path or URL of any installed `wordpress-package`, by its Composer
+package name. They live under the `Yard\WordPressPackageInstaller` namespace:
 
-- `Yard\WordPressPackageInstaller\package_dir_path( string $file ): string` —
-  absolute filesystem path to the directory containing `$file`.
-- `Yard\WordPressPackageInstaller\package_dir_url( string $file ): string` —
-  URL to the directory containing `$file`.
-- `Yard\WordPressPackageInstaller\package_basename( string $file ): string` —
-  path of `$file` relative to the packages directory.
-
-```php
-use function Yard\WordPressPackageInstaller\package_dir_path;
-use function Yard\WordPressPackageInstaller\package_dir_url;
-
-$path = package_dir_path( __FILE__ );
-$url  = package_dir_url( __FILE__ );
-```
-
-By default these resolve against `WP_CONTENT_DIR . '/packages'`, matching the
-installer's default install path. If you configured a custom
-`wordpress-packages-install-dir`, define matching `WP_PACKAGES_DIR` and
-`WP_PACKAGES_URL` constants (e.g. in `wp-config.php`) so the helpers resolve
-correctly:
+- `Yard\WordPressPackageInstaller\package_path( string $package, ?string $path = null ): ?string` —
+  absolute filesystem path to the installed package (optionally appending
+  `$path`), or `null` if the package isn't installed.
+- `Yard\WordPressPackageInstaller\package_url( string $package, ?string $path = null ): ?string` —
+  URL to the installed package (optionally appending `$path`), or `null` if
+  the package isn't installed or its path falls outside the webroot.
 
 ```php
-define( 'WP_PACKAGES_DIR', ABSPATH . 'web/app/packages' );
-define( 'WP_PACKAGES_URL', home_url( 'web/app/packages' ) );
+use function Yard\WordPressPackageInstaller\package_path;
+use function Yard\WordPressPackageInstaller\package_url;
+
+$path = package_path( 'yard/some-wordpress-package' );
+$url  = package_url( 'yard/some-wordpress-package', '/assets/style.css' );
 ```
+
+`package_url()` derives the URL by stripping `$_SERVER['DOCUMENT_ROOT']` (or
+`ABSPATH` if unset) from the resolved path and passing the remainder to
+`home_url()`, so it requires the package to be installed somewhere under the
+site's webroot.
 
 These functions are loaded automatically wherever this package's Composer
 autoloader is included (e.g. `vendor/autoload.php`).
