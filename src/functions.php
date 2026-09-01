@@ -12,7 +12,7 @@ function package_url(string $package, ?string $path = null): ?string
 	if (null === $packagePath) {
 		return null;
 	}
-	$webroot = $_SERVER['DOCUMENT_ROOT'] ?? \ABSPATH;
+	$webroot = realpath($_SERVER['DOCUMENT_ROOT']) ?? \ABSPATH;
 
 	if (! str_starts_with($packagePath, $webroot)) {
 		return null;
