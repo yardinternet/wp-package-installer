@@ -7,7 +7,7 @@ themes.
 ## Installation
 
 ```bash
-composer require yard/wordpress-package-installer
+composer require yard/wp-package-installer
 ```
 
 ## Usage

@@ -1,5 +1,5 @@
 {
-    "name": "yard/wordpress-package-installer",
+    "name": "yard/wp-package-installer",
     "description": "Composer installer for WordPress packages",
     "type": "composer-plugin",
     "require": {
