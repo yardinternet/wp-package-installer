@@ -6,7 +6,7 @@ namespace Yard\WordPressPackageInstaller;
 
 use Composer\InstalledVersions;
 
-function package_url(string $package, ?string $path): ?string
+function package_url(string $package, ?string $path = null): ?string
 {
 	$packagePath = package_path($package, $path);
 	if (null === $packagePath) {
@@ -23,7 +23,7 @@ function package_url(string $package, ?string $path): ?string
 	return home_url($relativePath);
 }
 
-function package_path(string $package, ?string $path): ?string
+function package_path(string $package, ?string $path = null): ?string
 {
 	if (! InstalledVersions::isInstalled($package)) {
 		return null;
