@@ -1,0 +1,28 @@
+{
+    "name": "yard/wp-package-installer",
+    "description": "Composer installer for WordPress packages",
+    "type": "composer-plugin",
+    "require": {
+        "composer-plugin-api": "^2.9",
+        "php": ">=7.4"
+    },
+    "extra": {
+        "class": "Yard\\WordPressPackageInstaller\\WordPressPackagePlugin"
+    },
+    "autoload": {
+        "psr-4": {
+            "Yard\\WordPressPackageInstaller\\": "src/"
+        },
+        "files": [
+            "src/functions.php"
+        ]
+    },
+    "require-dev": {
+        "composer/composer": "^2.10",
+        "php-stubs/wordpress-stubs": "^7.0",
+        "yard/php-cs-fixer-rules": "^1.0"
+    },
+    "scripts": {
+        "format": "vendor/bin/php-cs-fixer fix"
+    }
+}
