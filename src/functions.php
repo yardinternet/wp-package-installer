@@ -25,18 +25,31 @@ function package_url(string $package, ?string $path = null): ?string
 
 function package_path(string $package, ?string $path = null): ?string
 {
-	if (! InstalledVersions::isInstalled($package)) {
+	$installPath = resolve_install_path($package);
+	if (null === $installPath) {
 		return null;
 	}
 
-	$packagePath = InstalledVersions::getInstallPath($package);
-	if (null === $packagePath) {
-		return null;
-	}
-	$packagePath = realpath($packagePath . ($path ?? ''));
+	$packagePath = realpath($installPath . ($path ?? ''));
 	if (false === $packagePath) {
 		return null;
 	}
 
 	return wp_normalize_path($packagePath);
+}
+
+function resolve_install_path(string $package): ?string
+{
+	if (InstalledVersions::isInstalled($package)) {
+		$installPath = InstalledVersions::getInstallPath($package);
+		if (null !== $installPath) {
+			return $installPath;
+		}
+	}
+
+	if (\defined('WP_PACKAGES_DIR')) {
+		return rtrim(\WP_PACKAGES_DIR, '/') . '/' . $package;
+	}
+
+	return null;
 }

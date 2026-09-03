@@ -68,3 +68,19 @@ site's webroot.
 
 These functions are loaded automatically wherever this package's Composer
 autoloader is included (e.g. `vendor/autoload.php`).
+
+### `WP_PACKAGES_DIR` fallback
+
+Both helpers resolve the install path via Composer's `InstalledVersions`
+runtime API. Some plugins overwrite or hijack that generated metadata, which
+can make an installed package appear as not installed. As a fallback, define
+a `WP_PACKAGES_DIR` constant (e.g. in `wp-config.php`) pointing at the
+directory packages are installed into:
+
+```php
+define( 'WP_PACKAGES_DIR', ABSPATH . 'wp-content/packages' );
+```
+
+When `InstalledVersions` can't resolve a package, `package_path()` and
+`package_url()` fall back to `WP_PACKAGES_DIR . '/' . $package` (matching the
+Composer package name, e.g. `yard/some-wordpress-package`).
