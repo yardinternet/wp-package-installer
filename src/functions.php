@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Yard\WordPressPackageInstaller;
 
 use Composer\InstalledVersions;
+use Composer\Semver\VersionParser;
 
 function package_url(string $package, ?string $path = null): ?string
 {
@@ -39,4 +40,17 @@ function package_path(string $package, ?string $path = null): ?string
 	}
 
 	return wp_normalize_path($packagePath);
+}
+
+function package_version(string $package): ?string
+{
+	if (! InstalledVersions::isInstalled($package)) {
+		return null;
+	}
+	$version = InstalledVersions::getVersion($package);
+	if (VersionParser::parseStability($version) === 'dev') {
+		return InstalledVersions::getReference($package);
+	}
+
+	return $version;
 }

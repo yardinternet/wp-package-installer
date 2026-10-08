@@ -52,13 +52,19 @@ package name. They live under the `Yard\WordPressPackageInstaller` namespace:
 - `Yard\WordPressPackageInstaller\package_url( string $package, ?string $path = null ): ?string` —
   URL to the installed package (optionally appending `$path`), or `null` if
   the package isn't installed or its path falls outside the webroot.
+- `Yard\WordPressPackageInstaller\package_version( string $package ): ?string` —
+  installed version of the package, or `null` if it isn't installed. For
+  `dev-*` versions, the commit reference is returned instead of the branch
+  alias.
 
 ```php
 use function Yard\WordPressPackageInstaller\package_path;
 use function Yard\WordPressPackageInstaller\package_url;
+use function Yard\WordPressPackageInstaller\package_version;
 
-$path = package_path( 'yard/some-wordpress-package' );
-$url  = package_url( 'yard/some-wordpress-package', '/assets/style.css' );
+$path    = package_path( 'yard/some-wordpress-package' );
+$url     = package_url( 'yard/some-wordpress-package', '/assets/style.css' );
+$version = package_version( 'yard/some-wordpress-package' );
 ```
 
 `package_url()` derives the URL by stripping `$_SERVER['DOCUMENT_ROOT']` (or
