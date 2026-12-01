@@ -1,6 +1,7 @@
 {
     "name": "yard/wp-package-installer",
     "description": "Composer installer for WordPress packages",
+    "license": "MIT",
     "type": "composer-plugin",
     "require": {
         "composer-plugin-api": "^2.9",
