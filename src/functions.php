@@ -13,7 +13,14 @@ function package_url(string $package, ?string $path = null): ?string
 	if (null === $packagePath) {
 		return null;
 	}
-	$webroot = realpath($_SERVER['DOCUMENT_ROOT']) ?? \ABSPATH;
+	$documentRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
+	$webroot = is_string($documentRoot) && '' !== $documentRoot ? realpath($documentRoot) : false;
+
+	if (false === $webroot) {
+		return null;
+	}
+
+	$webroot = rtrim(wp_normalize_path($webroot), '/');
 
 	if (! str_starts_with($packagePath, $webroot)) {
 		return null;
@@ -21,7 +28,25 @@ function package_url(string $package, ?string $path = null): ?string
 
 	$relativePath = substr($packagePath, strlen($webroot));
 
-	return home_url($relativePath);
+	return webroot_url() . $relativePath;
+}
+
+function webroot_url(): string
+{
+	$url = home_url();
+	$parsed = parse_url($url);
+
+	if (! is_array($parsed) || ! isset($parsed['scheme'], $parsed['host'])) {
+		return $url;
+	}
+
+	$webrootUrl = $parsed['scheme'] . '://' . $parsed['host'];
+
+	if (isset($parsed['port'])) {
+		$webrootUrl .= ':' . $parsed['port'];
+	}
+
+	return $webrootUrl;
 }
 
 function package_path(string $package, ?string $path = null): ?string
