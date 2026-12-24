@@ -5,6 +5,7 @@
     "type": "composer-plugin",
     "require": {
         "composer-plugin-api": "^2.9",
+        "composer/semver": "^3.4",
         "php": ">=7.4"
     },
     "extra": {
